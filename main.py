@@ -571,7 +571,7 @@ VARIANTS = [
 ]
 
 def main():
-    variant_n = 0
+    variant_n = 2
     out = None
     args = sys.argv[1:]
     i = 0
@@ -591,10 +591,12 @@ def main():
         if eo.endswith(".png"):
             out = eo
         elif eo:
-            os.makedirs(eo, exist_ok=True)
             out = os.path.join(eo, "newspaper.png")
         else:
-            out = "newspaper.png"
+            out = "/output/entry.png"
+        parent = os.path.dirname(out)
+        if parent:
+            os.makedirs(parent, exist_ok=True)
     n = write_png(out, cv)
     print("wrote %s %d bytes variant=%d" % (out, n, variant_n))
 
